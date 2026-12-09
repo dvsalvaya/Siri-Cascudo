@@ -18,12 +18,13 @@ def receber_pedido() -> list:
 
 
 def exibir_pedido():
+    #print(get_pedido_db())
     historico = get_pedido_db()
-    count = 1
+
     for i in historico:
-        for j in i:
-            print(f"\n pedido: {i[count][0]}")
-            count+=1
+        print(f"Cliente {i[1]}")
+        print(f"\n pedido: {i[2]} - R${i[3]}")
+            
 
 def fazer_pedido(cliente:Cliente|None = None):
     p = Pedido(cliente=cliente)
