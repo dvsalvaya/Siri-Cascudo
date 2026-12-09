@@ -1,12 +1,20 @@
 from pydantic import BaseModel
 from models.cliente import Cliente
+from repository.estoque import Estoque
 
 class Pedido(BaseModel):
-    def __init__(self, cliente:Cliente):
-        self.nome = cliente
-        self.pedido = []
+    cliente:Cliente|None
 
-    def pedir(self,id:int):
-        pass
+    def __init__(self, cliente):
+        super().__init__(cliente=cliente)
 
-        
+    def pedir(self,ids:list) -> list:
+        comanda = list()
+        comanda.append(self.cliente.get_nome())
+        for id in ids:
+            comanda.append(Estoque()[id])
+        return comanda
+
+    # def get_pedidos(self):
+    #     for i in self.itens:
+    #         print()

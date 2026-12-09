@@ -1,6 +1,13 @@
 from services.cadastro_cliente import cadastro
-from repository.db_cliente import get_cliente
+from services.processar_pedido import criar_banco,salvar_pedido_db
+from services.cadastro_pedido import fazer_pedido
+from models.cliente import Cliente
+from models.pedido import Pedido
 
-cadastro(nome="Davi")
-get_cliente()
+c = Cliente("Davi")
+
+fazer_pedido(c)
+
+
+
 
