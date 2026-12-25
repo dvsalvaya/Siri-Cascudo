@@ -40,4 +40,4 @@ def get_pedido_mock() -> list :
     return historico
 
 if __name__=="__main__":
-    criar_banco()
+    print(get_pedido_db())
